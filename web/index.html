@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17212b"><title>Rental Hunter AI</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17212b;background:#f3f5f7}
+body{margin:0}.top{background:#17212b;color:white;padding:24px max(20px,calc((100% - 960px)/2))}
+main{max-width:960px;margin:24px auto;padding:0 16px}.muted{color:#637181}
+.notice{background:#fff3cd;border:1px solid #f0d98b;padding:12px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:white;border:1px solid #dce2e8;border-radius:14px;padding:18px;box-shadow:0 2px 8px #17212b0c}
+.score{font-size:1.6rem;font-weight:700}.tag{display:inline-block;background:#e8eef4;border-radius:20px;padding:4px 9px;margin:3px;font-size:.85rem}
+</style></head>
+<body>
+<header class="top"><h1>Rental Hunter AI</h1><div>Find a place that fits. Keep the facts visible.</div></header>
+<main>
+<p class="notice"><strong>Starter preview:</strong> these are fictional demo properties, not available rentals. Live listing feeds and alerts are not configured.</p>
+<h2>Sample matches</h2><p class="muted">The match score is a preference aid, not a guarantee. Confirm availability, fees, and pet rules with the property manager.</p>
+<section id="listings" class="grid" aria-live="polite">Loading demo cards…</section>
+</main>
+<script>
+fetch('/api/listings').then(r=>r.json()).then(items=>{
+ const root=document.querySelector('#listings'); root.innerHTML='';
+ items.forEach(x=>{
+  const el=document.createElement('article');el.className='card';
+  const title=document.createElement('h3');title.textContent=x.title;
+  const loc=document.createElement('p');loc.textContent=x.location+' · $'+x.rent+'/mo · '+x.bedrooms+' bedrooms';
+  const score=document.createElement('div');score.className='score';score.textContent=x.match.score+'/100 match';
+  const pet=document.createElement('p');pet.textContent=x.match.needs_pet_confirmation?'Pet policy requires confirmation':'Pet policy marked compatible; verify directly';
+  const source=document.createElement('p');source.className='muted';source.textContent=x.source;
+  el.append(title,loc,score,pet,source);root.append(el);
+ });
+}).catch(()=>document.querySelector('#listings').textContent='Could not load the demo API.');
+</script></body></html>
