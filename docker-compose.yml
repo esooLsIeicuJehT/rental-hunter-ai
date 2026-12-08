@@ -1,0 +1,9 @@
+services:
+  rental-hunter:
+    build: .
+    container_name: rental-hunter-ai
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
