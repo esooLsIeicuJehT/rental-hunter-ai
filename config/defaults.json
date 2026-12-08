@@ -1,0 +1,13 @@
+{
+  "preferences": {
+    "bedrooms": [2, 3],
+    "max_rent": null,
+    "locations": [],
+    "prefer_fenced_yard": true,
+    "amenity_preferences": ["parks", "transit"]
+  },
+  "privacy": {
+    "configuration_source": "generic-public-defaults",
+    "note": "Do not place household-specific information or credentials in this public file."
+  }
+}
